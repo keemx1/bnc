@@ -21,7 +21,19 @@ export function SiteHeader() {
               {SITE.phoneDisplay}
             </a>
           </p>
-          <p className="flex items-center gap-4">
+          <nav aria-label="Quick links" className="flex items-center gap-4">
+            <Link
+              href="/home-internet"
+              className="hidden sm:inline text-[#E7F5FD] hover:text-white hover:underline"
+            >
+              Home Internet
+            </Link>
+            <Link
+              href="/wholesale-bandwidth"
+              className="hidden sm:inline text-[#E7F5FD] hover:text-white hover:underline"
+            >
+              Wholesale
+            </Link>
             <a
               href={BILLING_URL}
               target="_blank"
@@ -30,18 +42,10 @@ export function SiteHeader() {
             >
               Billing
             </a>
-            <a
-              href={CLIENT_PORTAL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:inline text-[#E7F5FD] hover:text-white hover:underline"
-            >
-              Client Portal
-            </a>
             <Link href="/support" className="text-[#E7F5FD] hover:text-white hover:underline">
               Support
             </Link>
-          </p>
+          </nav>
         </div>
       </div>
       <header className="sticky top-0 z-[100] bg-white/70 backdrop-blur-xl border-b border-white/70 shadow-[0_8px_30px_-18px_rgba(30,120,170,0.25)]">
@@ -55,7 +59,7 @@ export function SiteHeader() {
               priority
               className="h-12 sm:h-14 w-auto rounded-md"
             />
-            <span className="hidden md:block font-mono font-medium text-[10.5px] tracking-[0.24em] text-brand leading-relaxed">
+            <span className="hidden xl:block font-mono font-medium text-[10.5px] tracking-[0.24em] text-brand leading-relaxed">
               YOUR DIGITAL
               <br />
               BRIDGE
@@ -63,6 +67,11 @@ export function SiteHeader() {
           </Link>
           <NavLinks />
           <div className="flex items-center gap-3">
+            <div className="hidden md:block">
+              <Button href={CLIENT_PORTAL_URL} variant="ghost" size="sm">
+                Client Login
+              </Button>
+            </div>
             <Button href={WA.general} size="sm">
               Get Connected
             </Button>
