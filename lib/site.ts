@@ -277,7 +277,8 @@ export interface NavItem {
 
 /** Primary navigation shown beside the logo. */
 export const NAV_LINKS: NavItem[] = [
-  { label: "Home Internet", href: "/home-internet" },
+  { label: "Home", href: "/" },
+  { label: "Internet", href: "/home-internet" },
   { label: "Wholesale", href: "/wholesale-bandwidth" },
   { label: "Billing", href: BILLING_URL, external: true },
   { label: "Support", href: "/support" },
