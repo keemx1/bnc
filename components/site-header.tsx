@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { NAV_LINKS, SITE, WA } from "@/lib/site";
+import { BILLING_URL, CLIENT_PORTAL_URL, NAV_LINKS, SITE, WA } from "@/lib/site";
 import { Button } from "./ui/button";
 import { MobileMenu } from "./mobile-menu";
 import { NavLinks } from "./nav-links";
@@ -22,6 +22,22 @@ export function SiteHeader() {
             </a>
           </p>
           <p className="flex items-center gap-4">
+            <a
+              href={BILLING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline text-[#E7F5FD] hover:text-white hover:underline"
+            >
+              Billing
+            </a>
+            <a
+              href={CLIENT_PORTAL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline text-[#E7F5FD] hover:text-white hover:underline"
+            >
+              Client Portal
+            </a>
             <Link href="/support" className="text-[#E7F5FD] hover:text-white hover:underline">
               Support
             </Link>

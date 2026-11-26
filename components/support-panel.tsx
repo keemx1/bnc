@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SITE } from "@/lib/site";
+import { CUSTOMER_LINKS, SITE } from "@/lib/site";
 
 /** Support links + indicative status (§7–§10) — server component. */
 export function SupportPanel({ glass = false }: { glass?: boolean }) {
@@ -37,6 +37,27 @@ export function SupportPanel({ glass = false }: { glass?: boolean }) {
             {label} <span aria-hidden="true">→</span>
           </Link>
         ))}
+      </div>
+      <div className="mt-6 pt-5 border-t border-dashed border-[rgba(70,160,200,0.25)]">
+        <h4 className="font-mono text-[11px] tracking-[0.22em] text-brand mb-3">
+          ACCOUNT &amp; BILLING
+        </h4>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {CUSTOMER_LINKS.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass-tile rounded-[14px] px-4 py-[15px] block"
+            >
+              <span className="flex items-center justify-between gap-2 font-extrabold text-[14.5px] text-navy">
+                {l.label} <span aria-hidden="true">↗</span>
+              </span>
+              <span className="block text-muted text-[13px] mt-1">{l.copy}</span>
+            </a>
+          ))}
+        </div>
       </div>
       <p className="mt-4 font-mono text-xs text-faint">
         PREFER TO TALK?{" "}

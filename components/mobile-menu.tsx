@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import { WA } from "@/lib/site";
+import { CUSTOMER_LINKS, WA } from "@/lib/site";
 
 /** Hamburger menu — the header's only client island. */
 export function MobileMenu({ links }: { links: readonly { label: string; href: string }[] }) {
@@ -34,6 +34,21 @@ export function MobileMenu({ links }: { links: readonly { label: string; href: s
               {l.label}
             </Link>
           ))}
+          <div className="mt-2 pt-2 border-t border-line">
+            <p className="font-mono text-[11px] tracking-[0.22em] text-brand mb-1">ACCOUNT</p>
+            {CUSTOMER_LINKS.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
+                className="block font-extrabold text-navy text-[17px] py-3.5 border-b border-line last:border-0"
+              >
+                {l.label} ↗
+              </a>
+            ))}
+          </div>
           <a
             href={WA.general}
             target="_blank"

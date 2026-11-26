@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/page-hero";
 import { LeadForm } from "@/components/lead-form";
-import { SITE } from "@/lib/site";
+import { CUSTOMER_LINKS, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact BNC Brancom — Get Connected",
@@ -54,6 +54,25 @@ export default function ContactPage() {
                 </div>
               ))}
             </dl>
+            <div className="mt-5 pt-5 border-t border-dashed border-linestrong">
+              <h3 className="font-mono text-[11px] tracking-[0.22em] text-brand mb-2">
+                ACCOUNT &amp; BILLING
+              </h3>
+              {CUSTOMER_LINKS.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between gap-3 py-3 border-b border-dashed border-linestrong last:border-0 text-[14.5px] font-semibold text-navy hover:text-brand"
+                >
+                  <span>{l.label}</span>
+                  <span aria-hidden="true" className="font-mono text-[13px] text-brand">
+                    ↗
+                  </span>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </section>

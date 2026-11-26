@@ -89,6 +89,27 @@ export const WA = {
   cctv: waLink("Hello BNC Brancom, I'd like CCTV installation."),
 };
 
+/**
+ * External customer self-service destinations.
+ * Billing is hosted by Savcon; the client portal is the mywifi ISP portal.
+ * Keep the URLs here so every entry point stays in sync.
+ */
+export const BILLING_URL = "https://savcon.co.ke/";
+export const CLIENT_PORTAL_URL = "https://mywifi.savcon.co.ke/isp";
+
+export const CUSTOMER_LINKS = [
+  {
+    label: "Billing & Payments",
+    href: BILLING_URL,
+    copy: "Pay your invoice online through our secure Savcon billing system.",
+  },
+  {
+    label: "Client Portal",
+    href: CLIENT_PORTAL_URL,
+    copy: "Log in to your account, view usage and manage your connection.",
+  },
+] as const;
+
 export const HOME_PLAN_FEATURES = [
   "Unlimited internet",
   "Free installation",
@@ -181,6 +202,16 @@ export const FAQS: Faq[] = [
     question: "Does BNC install CCTV?",
     answer:
       "Yes — home and business CCTV, IP cameras, remote monitoring, structured cabling and maintenance.",
+  },
+  {
+    question: "How do I pay my bill?",
+    answer:
+      "Use our secure online billing system at savcon.co.ke. Choose Billing & Payments anywhere on this site to open it in a new tab.",
+  },
+  {
+    question: "How do I log in to my account?",
+    answer:
+      "Existing customers can log in to the Client Portal at mywifi.savcon.co.ke/isp to view usage and manage their connection. Need your login details? Contact support.",
   },
 ];
 

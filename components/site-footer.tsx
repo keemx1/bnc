@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { SITE } from "@/lib/site";
+import { CUSTOMER_LINKS, SITE } from "@/lib/site";
 
 /** Light glass footer — server component. */
 export function SiteFooter() {
@@ -64,6 +64,17 @@ export function SiteFooter() {
             <Link key={href} href={href} className="block text-muted text-[14.5px] py-[5px] hover:text-navy">
               {label}
             </Link>
+          ))}
+          {CUSTOMER_LINKS.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block text-muted text-[14.5px] py-[5px] hover:text-navy"
+            >
+              {l.label} ↗
+            </a>
           ))}
         </nav>
       </div>
