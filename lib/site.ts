@@ -269,12 +269,16 @@ export const CCTV_SERVICES = [
   { title: "CCTV Maintenance", copy: "Servicing and call-outs that actually show up.", glyph: "✚" },
 ] as const;
 
-export const NAV_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "Internet", href: "/home-internet" },
-  { label: "Business", href: "/business-internet" },
+export interface NavItem {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+/** Primary navigation shown beside the logo. */
+export const NAV_LINKS: NavItem[] = [
+  { label: "Home Internet", href: "/home-internet" },
   { label: "Wholesale", href: "/wholesale-bandwidth" },
-  { label: "CCTV", href: "/cctv-security" },
-  { label: "About", href: "/about" },
+  { label: "Billing", href: BILLING_URL, external: true },
   { label: "Support", href: "/support" },
-] as const;
+];
